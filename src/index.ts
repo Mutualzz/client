@@ -49,6 +49,12 @@ export {
 } from "./utils/reactions";
 export { formatRestError, parseXhrJson } from "./utils/restError";
 export { getSpaceLockdownMessage } from "./utils/spaceLockdown";
+export {
+  hasSpaceBackgroundOverride,
+  hasSpaceProfileOverrides,
+  mergeSpaceProfile,
+  type SpaceProfileMemberFields,
+} from "./utils/spaceProfile";
 export { default as Snowflake } from "./utils/Snowflake";
 export {
   isSystemMessageType,

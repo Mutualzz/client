@@ -1,18 +1,7 @@
+import { stripMarkdownSuffix, urlRegex } from "@mutualzz/validators";
 import Token from "markdown-it/lib/token.mjs";
 
-export const urlRegex = /https:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]+/g;
-
-export function stripMarkdownSuffix(url: string) {
-  while (url.length) {
-    const c = url[url.length - 1];
-    if (c === "*" || c === "_" || c === "~" || c === "|") {
-      url = url.slice(0, -1);
-      continue;
-    }
-    break;
-  }
-  return url;
-}
+export { stripMarkdownSuffix, urlRegex };
 
 export function processLinkTokens(tokens: Token[]) {
   for (let i = 0; i < tokens.length; i++) {
@@ -41,7 +30,7 @@ export function processLinkTokens(tokens: Token[]) {
 
         const linkToken = new Token("link", "", 0);
         const rawUrl = match[0];
-        const url = stripMarkdownSuffix(rawUrl);
+        const url = stripMarkdownSuffix(rawUrl, content.slice(0, match.index));
         const strippedSuffix = rawUrl.slice(url.length);
 
         linkToken.content = url;

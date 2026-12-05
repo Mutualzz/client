@@ -8,6 +8,7 @@ export const messagesSettingsFields = [
   "gifAutoplay",
   "revealAllSpoilers",
   "showTypingIndicators",
+  "showCustomTypingEmojis",
   "sendTypingIndicators",
   "showEmojiPicker",
   "showGifPicker",

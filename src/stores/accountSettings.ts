@@ -52,6 +52,7 @@ export function buildAccountSettingsPatch(
     gifAutoplay: source.gifAutoplay,
     revealAllSpoilers: source.revealAllSpoilers,
     showTypingIndicators: source.showTypingIndicators,
+    showCustomTypingEmojis: source.showCustomTypingEmojis,
     sendTypingIndicators: source.sendTypingIndicators,
     replyWithMention: source.replyWithMention,
     quickReactionEmojis: [...source.quickReactionEmojis],
@@ -151,6 +152,7 @@ export function applySettingsFromApi(
   target.gifAutoplay = settings.gifAutoplay;
   target.revealAllSpoilers = settings.revealAllSpoilers;
   target.showTypingIndicators = settings.showTypingIndicators;
+  target.showCustomTypingEmojis = settings.showCustomTypingEmojis;
   target.sendTypingIndicators = settings.sendTypingIndicators;
   target.replyWithMention = settings.replyWithMention;
   target.quickReactionEmojis.splice(

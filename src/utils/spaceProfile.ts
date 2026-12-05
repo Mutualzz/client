@@ -33,6 +33,7 @@ export const hasSpaceProfileOverrides = (
       spaceProfile.pageFontFamily != null ||
       spaceProfile.theme != null ||
       spaceProfile.displayNameStyle != null ||
+      spaceProfile.typingEmojis != null ||
       spaceProfile.badgeSettings != null ||
       spaceProfile.profileMusic != null ||
       spaceProfile.blocks != null ||
@@ -67,6 +68,10 @@ export const mergeSpaceProfile = (
     theme: spaceProfile?.theme ?? mainProfile.theme,
     displayNameStyle:
       spaceProfile?.displayNameStyle ?? mainProfile.displayNameStyle,
+    typingEmojis: spaceProfile?.typingEmojis ?? mainProfile.typingEmojis,
+    typingEmojiAnimation: spaceProfile?.typingEmojis
+      ? (spaceProfile.typingEmojiAnimation ?? null)
+      : mainProfile.typingEmojiAnimation,
     badgeSettings: spaceProfile?.badgeSettings ?? mainProfile.badgeSettings,
     profileMusic: spaceProfile?.profileMusic ?? mainProfile.profileMusic,
     blocks: spaceProfile?.blocks ?? mainProfile.blocks,

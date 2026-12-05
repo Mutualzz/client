@@ -35,7 +35,8 @@ export const hasSpaceProfileOverrides = (
       spaceProfile.displayNameStyle != null ||
       spaceProfile.badgeSettings != null ||
       spaceProfile.profileMusic != null ||
-      spaceProfile.blocks != null));
+      spaceProfile.blocks != null ||
+      spaceProfile.mobileBlocks != null));
 
 export const mergeSpaceProfile = (
   mainProfile: APIUserProfile,
@@ -69,7 +70,7 @@ export const mergeSpaceProfile = (
     badgeSettings: spaceProfile?.badgeSettings ?? mainProfile.badgeSettings,
     profileMusic: spaceProfile?.profileMusic ?? mainProfile.profileMusic,
     blocks: spaceProfile?.blocks ?? mainProfile.blocks,
-    mobileBlocks: mainProfile.mobileBlocks,
+    mobileBlocks: spaceProfile?.mobileBlocks ?? mainProfile.mobileBlocks,
     updatedAt: mainProfile.updatedAt,
   };
 };

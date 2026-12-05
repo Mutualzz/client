@@ -3,8 +3,29 @@ import Token from "markdown-it/lib/token.mjs";
 
 export { stripMarkdownSuffix, urlRegex };
 
+export const ESCAPED_LINK_ATTRIBUTE = "data-escaped";
+
+const mergeEscapedLinkStart = (tokens: Token[], index: number) => {
+  const token = tokens[index];
+  const next = tokens[index + 1];
+  if (
+    token.type !== "text_special" ||
+    token.content !== "\\h" ||
+    next?.type !== "text" ||
+    !/^ttps?:\/\//.test(next.content)
+  )
+    return;
+
+  const merged = new Token("text", "", 0);
+  merged.content = `h${next.content}`;
+  merged.level = token.level;
+  merged.meta = { escapedLinkStart: true };
+  tokens.splice(index, 2, merged);
+};
+
 export function processLinkTokens(tokens: Token[]) {
   for (let i = 0; i < tokens.length; i++) {
+    mergeEscapedLinkStart(tokens, i);
     const token = tokens[i];
 
     if (token.type === "text") {
@@ -35,6 +56,8 @@ export function processLinkTokens(tokens: Token[]) {
 
         linkToken.content = url;
         linkToken.attrSet("href", url);
+        if (match.index === 0 && token.meta?.escapedLinkStart)
+          linkToken.attrSet(ESCAPED_LINK_ATTRIBUTE, "true");
         linkToken.level = token.level;
         newTokens.push(linkToken);
 

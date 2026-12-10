@@ -20,6 +20,10 @@ export {
 } from "./utils/customStatus";
 export { calendarStrings } from "./utils/i18n";
 export {
+  COSMETIC_TEMPLATES,
+  type CosmeticTemplate,
+} from "./utils/cosmeticTemplates";
+export {
   isOnlyInviteUrl,
   shouldHideInviteUrlContent,
 } from "./utils/inviteLinks";

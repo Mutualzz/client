@@ -61,6 +61,7 @@ export function buildAccountSettingsPatch(
     showStickerPicker: source.showStickerPicker,
     showMarkdownToolbar: source.showMarkdownToolbar,
     reducedMotion: source.reducedMotion,
+    cosmeticAnimation: source.cosmeticAnimation,
     highContrast: source.highContrast,
     defaultMemberListVisible: source.defaultMemberListVisible,
     showRoleColorsInMessages: source.showRoleColorsInMessages,
@@ -165,6 +166,7 @@ export function applySettingsFromApi(
   target.showStickerPicker = settings.showStickerPicker;
   target.showMarkdownToolbar = settings.showMarkdownToolbar;
   target.reducedMotion = settings.reducedMotion;
+  target.cosmeticAnimation = settings.cosmeticAnimation;
   target.highContrast = settings.highContrast;
   target.defaultMemberListVisible = settings.defaultMemberListVisible;
   target.showRoleColorsInMessages = settings.showRoleColorsInMessages;

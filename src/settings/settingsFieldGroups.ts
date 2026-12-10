@@ -18,16 +18,14 @@ export const messagesSettingsFields = [
   "showMarkdownToolbar",
 ] as const satisfies readonly (keyof ClientPreferences)[];
 
-export const privacySettingsFields = [
-  "whoCanDm",
-  "profileVisibility",
-] as const;
+export const privacySettingsFields = ["whoCanDm", "profileVisibility"] as const;
 
 export const appearanceSettingsFields = [
   "convertEmoticons",
   "uiDensity",
   "defaultMemberListVisible",
   "reducedMotion",
+  "cosmeticAnimation",
   "highContrast",
 ] as const satisfies readonly (keyof ClientPreferences)[];
 

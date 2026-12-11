@@ -65,6 +65,7 @@ export function buildAccountSettingsPatch(
     highContrast: source.highContrast,
     defaultMemberListVisible: source.defaultMemberListVisible,
     showRoleColorsInMessages: source.showRoleColorsInMessages,
+    showRoleIcons: source.showRoleIcons,
   };
 }
 
@@ -170,6 +171,7 @@ export function applySettingsFromApi(
   target.highContrast = settings.highContrast;
   target.defaultMemberListVisible = settings.defaultMemberListVisible;
   target.showRoleColorsInMessages = settings.showRoleColorsInMessages;
+  target.showRoleIcons = settings.showRoleIcons;
 }
 
 export interface AccountSettingsSyncHost {

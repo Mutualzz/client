@@ -1,13 +1,12 @@
 import type { APIUserSettings } from "@mutualzz/types";
-import {
-  CLIENT_PREFERENCE_KEYS,
-  PRIVACY_SETTING_KEYS,
-  SYNCED_COLUMN_KEYS,
-} from "@mutualzz/types";
+import { CLIENT_PREFERENCE_KEYS, SYNCED_COLUMN_KEYS } from "@mutualzz/types";
 
 import type { ObservableOrderedSet } from "../collections/ObservableOrderedSet";
 
-export type AccountSettingsPatch = Omit<APIUserSettings, "updatedAt">;
+export type AccountSettingsPatch = Omit<
+  APIUserSettings,
+  "updatedAt" | "nsfwEnabled"
+>;
 
 export type AccountSettingsPayloadSource = Omit<
   AccountSettingsPatch,
@@ -16,10 +15,19 @@ export type AccountSettingsPayloadSource = Omit<
   spacePositions: ObservableOrderedSet<string>;
 };
 
+type AccountSyncedColumnKey = Exclude<
+  (typeof SYNCED_COLUMN_KEYS)[number],
+  "nsfwEnabled"
+>;
+
+const ACCOUNT_SYNCED_COLUMN_KEYS = SYNCED_COLUMN_KEYS.filter(
+  (key): key is AccountSyncedColumnKey => key !== "nsfwEnabled",
+);
+
 export const SYNCED_SETTINGS_KEYS = [
-  ...SYNCED_COLUMN_KEYS,
+  ...ACCOUNT_SYNCED_COLUMN_KEYS,
   ...CLIENT_PREFERENCE_KEYS,
-] as const;
+];
 
 export type SyncedSettingsKey = (typeof SYNCED_SETTINGS_KEYS)[number];
 

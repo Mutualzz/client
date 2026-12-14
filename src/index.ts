@@ -52,6 +52,12 @@ export {
   type ReactionPickerEmoji,
 } from "./utils/reactions";
 export { formatRestError, parseXhrJson } from "./utils/restError";
+export {
+  formatSlowmodeCountdown,
+  formatSlowmodeDuration,
+  getRetryAfterSeconds,
+  SLOWMODE_OPTIONS_SECONDS,
+} from "./utils/slowmode";
 export { getSpaceLockdownMessage } from "./utils/spaceLockdown";
 export {
   hasSpaceBackgroundOverride,

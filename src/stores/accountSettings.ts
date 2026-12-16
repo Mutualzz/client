@@ -49,6 +49,7 @@ export function buildAccountSettingsPatch(
     favoriteEmojis: [...source.favoriteEmojis],
     favoriteGifs: [...source.favoriteGifs],
     favoriteStickers: [...source.favoriteStickers],
+    favoriteSounds: [...source.favoriteSounds],
     whoCanDm: source.whoCanDm,
     profileVisibility: source.profileVisibility,
     convertEmoticons: source.convertEmoticons,
@@ -278,15 +279,33 @@ export function favoriteEmojiKey(
     : `${unified}:${skinTone ?? ""}`;
 }
 
+export function normalizeFavoriteEmojiKey(key: string) {
+  return key.startsWith("custom:")
+    ? key
+    : key.toUpperCase().replace(/-FE0F/g, "");
+}
+
+function favoriteEmojiIndex(
+  favorites: readonly string[],
+  unified: string,
+  skinTone: string | null,
+) {
+  const normalized = normalizeFavoriteEmojiKey(
+    favoriteEmojiKey(unified, skinTone),
+  );
+  return favorites.findIndex(
+    (favorite) => normalizeFavoriteEmojiKey(favorite) === normalized,
+  );
+}
+
 export function toggleFavoriteEmoji(
   favorites: string[],
   unified: string,
   skinTone: string | null = null,
 ) {
-  const key = favoriteEmojiKey(unified, skinTone);
-  const idx = favorites.indexOf(key);
-  if (idx === -1) return [...favorites, key];
-  return favorites.filter((_, i) => i !== idx);
+  const index = favoriteEmojiIndex(favorites, unified, skinTone);
+  if (index === -1) return [...favorites, favoriteEmojiKey(unified, skinTone)];
+  return favorites.filter((_, i) => i !== index);
 }
 
 export function isFavoriteEmoji(
@@ -294,7 +313,7 @@ export function isFavoriteEmoji(
   unified: string,
   skinTone: string | null = null,
 ) {
-  return favorites.includes(favoriteEmojiKey(unified, skinTone));
+  return favoriteEmojiIndex(favorites, unified, skinTone) !== -1;
 }
 
 export function toggleFavoriteGif(favorites: string[], entry: string) {

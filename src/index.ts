@@ -186,6 +186,7 @@ export {
   computeSettingsHash,
   extendedSettingEquals,
   favoriteEmojiKey,
+  normalizeFavoriteEmojiKey,
   isFavoriteEmoji,
   isFavoriteGif,
   mergeRemoteExtendedSettings,
